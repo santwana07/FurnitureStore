@@ -1,0 +1,66 @@
+.product-card {
+  display: flex; flex-direction: column;
+  text-decoration: none; color: inherit;
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+  transition: var(--transition);
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Large product image */
+.product-img-wrap {
+  position: relative; overflow: hidden;
+  aspect-ratio: 1 / 1; background: var(--beige);
+}
+.product-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .product-img-wrap img { transform: scale(1.07); }
+
+/* Tags */
+.product-tag {
+  position: absolute; top: 14px; left: 14px;
+  font-size: 11px; font-weight: 600; padding: 5px 12px;
+  border-radius: 20px; letter-spacing: 0.5px;
+}
+.tag-sold { background: #FFEBEE; color: var(--danger); }
+.tag-low { background: #FFF3E0; color: var(--warning); }
+
+/* Hover overlay with add to cart */
+.product-quick-actions {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 16px; background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  transform: translateY(100%); transition: transform 0.3s ease;
+  display: flex; justify-content: center;
+}
+.product-card:hover .product-quick-actions { transform: translateY(0); }
+.quick-cart-btn {
+  background: white; color: var(--brown);
+  border: none; padding: 10px 24px;
+  border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: var(--transition);
+  font-family: 'Poppins', sans-serif; width: 100%;
+}
+.quick-cart-btn:hover:not(:disabled) { background: var(--brown); color: white; }
+.quick-cart-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Product info */
+.product-info { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.product-category {
+  font-size: 11px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--brown); 
+}
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 600;
+  color: var(--dark); line-height: 1.3; margin: 4px 0;
+}
+.product-material { font-size: 12px; color: var(--dark-light); }
+.product-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+.product-price { font-size: 20px; font-weight: 700; color: var(--brown); }
+.product-view { font-size: 12px; color: var(--dark-light); font-weight: 500; transition: color 0.2s; }
+.product-card:hover .product-view { color: var(--brown); }

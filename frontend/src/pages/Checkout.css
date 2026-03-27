@@ -1,0 +1,23 @@
+.checkout-page { display: grid; grid-template-columns: 1fr 300px; gap: 32px; padding: 32px 20px 60px; align-items: start; }
+.steps { display: flex; align-items: center; margin-bottom: 32px; }
+.step { display: flex; align-items: center; gap: 10px; flex: 1; font-size: 14px; color: var(--text-light); }
+.step:not(:last-child)::after { content: '→'; margin: 0 8px; color: var(--border); }
+.step-num { width: 30px; height: 30px; border-radius: 50%; background: var(--border); color: var(--text-light); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.step.active .step-num { background: var(--primary); color: white; }
+.step.active span { color: var(--primary); font-weight: 700; }
+.step.done .step-num { background: var(--success); color: white; }
+.checkout-section { background: white; border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
+.checkout-section h3 { font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 24px; }
+.payment-options { display: grid; gap: 12px; margin-bottom: 24px; }
+.payment-option { display: flex; align-items: center; gap: 14px; padding: 16px; border: 2px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
+.payment-option.selected { border-color: var(--primary); background: #FFF8F4; }
+.payment-option input { margin: 0; }
+.payment-option strong { display: block; font-size: 15px; }
+.payment-option p { font-size: 13px; color: var(--text-light); margin: 0; }
+.card-form { background: var(--bg-light); border-radius: var(--radius-sm); padding: 20px; margin-bottom: 20px; }
+.step-buttons { display: flex; gap: 12px; margin-top: 24px; }
+.review-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.review-address, .review-payment { background: var(--bg-light); border-radius: var(--radius-sm); padding: 14px; margin-top: 16px; font-size: 14px; }
+.checkout-summary { background: white; border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; position: sticky; top: 90px; }
+.checkout-summary h3 { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 20px; }
+@media (max-width: 768px) { .checkout-page { grid-template-columns: 1fr; } }
