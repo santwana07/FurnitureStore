@@ -8,7 +8,7 @@ const Footer = () => (
       <div className="container footer-grid">
         <div className="footer-brand">
           <Link to="/" className="footer-logo">
-            <span>🪑</span>
+           
             <span className="footer-logo-text">Furniture</span>
           </Link>
           <p>Crafting premium furniture for beautiful homes. Quality, comfort, and style in every piece.</p>

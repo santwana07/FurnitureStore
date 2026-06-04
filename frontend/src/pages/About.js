@@ -54,10 +54,10 @@ const About = () => {
           </div>
           <div className="values-grid">
             {[
-              { icon: '🪵', title: 'Quality Materials', desc: 'We use only the finest wood, fabric, and metals to ensure every piece lasts a lifetime.' },
-              { icon: '🤝', title: 'Customer First', desc: 'Your satisfaction is our priority. We offer after-sales support and easy returns.' },
-              { icon: '✂️', title: 'Custom Made', desc: 'Can\'t find what you need? We build custom furniture tailored to your exact specifications.' },
-              { icon: '🚚', title: 'Fast Delivery', desc: 'Free delivery across Nepal on orders above Rs. 5000. Safe and secure packaging guaranteed.' },
+              {title: 'Quality Materials', desc: 'We use only the finest wood, fabric, and metals to ensure every piece lasts a lifetime.' },
+              {title: 'Customer First', desc: 'Your satisfaction is our priority. We offer after-sales support and easy returns.' },
+              {title: 'Custom Made', desc: 'Can\'t find what you need? We build custom furniture tailored to your exact specifications.' },
+              {title: 'Fast Delivery', desc: 'Free delivery across Nepal on orders above Rs. 5000. Safe and secure packaging guaranteed.' },
             ].map((v, i) => (
               <div key={i} className="value-card">
                 <div className="value-icon">{v.icon}</div>

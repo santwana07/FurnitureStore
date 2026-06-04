@@ -1,5 +1,3 @@
-
-
 /*── BASE NAVBAR ── */ 
 .navbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
@@ -13,66 +11,40 @@
   box-shadow: 0 4px 24px rgba(139, 94, 60, 0.12);
 }
 
-── ADMIN NAVBAR ── 
+/* ── ADMIN NAVBAR ── */
 .navbar-admin {
   background: linear-gradient(135deg, #6B4423 0%, #8B5E3C 100%) !important;
   border-bottom: none !important;
   box-shadow: 0 4px 20px rgba(107, 68, 35, 0.3) !important;
 }
 
-.nav-container { position: relative;
+.nav-container {
   max-width: 1200px; margin: 0 auto; padding: 0 24px;
   height: 72px; display: flex; align-items: center; gap: 8px; position: relative;
 }
-
-/*
- ── BASE NAVBAR ── 
-.navbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  height: 80px;    👈 increased from 72px *
-  transition: var(--transition);
-}
-
-.nav-container {
-  max-width: 1200px; margin: 0 auto; padding: 0 24px;
-  height: 80px;    👈 must match navbar height 
-  display: flex; align-items: center; gap: 8px; position: relative;
-}
-*/
-
 
 /* ── LOGO ── */
 .nav-logo {
   display: flex; align-items: center; gap: 10px;
   text-decoration: none; flex-shrink: 0; margin-right: 32px;
-  
 }
 
 .logo-icon {
-  font-size: 4rem;       
-  line-height: 1;         
-  display: flex;
-  align-items: center;
-}
-  
-/*
-   ── LOGO ── 
-.logo-icon {
-  font-size: 2.8rem;  
+  font-size: 4rem;
   line-height: 1;
   display: flex;
   align-items: center;
 }
-*/
 
 .logo-text {
   font-family: 'Playfair Display', serif;
   font-size: 28px; font-weight: 700;
   color: var(--brown); letter-spacing: 0.5px;
 }
+
+/* logo-text white on admin navbar */
+.navbar-admin .logo-text { color: white; }
+
 .logo-badge {
   background: rgba(255,255,255,0.25); color: white;
   font-size: 10px; font-weight: 600; letter-spacing: 1px;
@@ -92,7 +64,12 @@
 .nav-link.active { background: var(--beige); color: var(--brown); font-weight: 600; }
 
 /* ── ADMIN NAV LINKS ── */
-.admin.nav-links { display: flex; align-items: center; gap: 4px; }
+.admin-nav-links {
+  display: flex;       /* ✅ was incorrectly scoped as .admin.nav-links before */
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
 .admin-nav-link {
   display: flex; align-items: center; gap: 7px;
   text-decoration: none; color: rgba(255,255,255,0.75);
@@ -188,7 +165,7 @@
 }
 .btn-register:hover { background: var(--brown-dark); transform: translateY(-1px); }
 
-/* ── ADMIN RIGHT ── */
+/* ── ADMIN RIGHT BUTTONS ── */
 .btn-view-store {
   text-decoration: none; font-size: 13px; font-weight: 500;
   color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.15);
@@ -212,6 +189,7 @@
 .hamburger.open span:nth-child(2) { opacity: 0; }
 .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
+/* ── RESPONSIVE ── */
 @media (max-width: 960px) {
   .hamburger { display: flex; }
   .nav-links {
@@ -222,17 +200,15 @@
   }
   .nav-links.open { display: flex; }
   .nav-link { padding: 12px 16px; }
-  .admin-nav-links { display: none; }
+  /* On mobile, stack admin links vertically under the logo */
+  .admin-nav-links {
+    display: none;
+  }
   .profile-name { display: none; }
 }
 @media (max-width: 480px) {
-  .nav-container { position: relative; padding: 0 16px; }
+  .nav-container { padding: 0 16px; }
 }
-
-/* ── TOP SEARCH BAR ── */
-
-
-
 
 /* ── SEARCH BAR ── */
 .navbar-search-form { display: flex; align-items: center; background: #f5f0e8; border: 1.5px solid #ddd; border-radius: 6px; padding: 0; overflow: hidden; height: 32px; width: 280px; flex-shrink: 0; transition: border-color 0.2s; }
